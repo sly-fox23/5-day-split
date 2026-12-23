@@ -1213,7 +1213,23 @@ tr.total-row td { border-top: 1px solid var(--stroke); font-weight: 540; }
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  // Auto-update: check for a new version on open and whenever the app
+  // returns to the foreground; reload once when it takes over.
+  // Progress lives in localStorage, which updates never touch.
+  var refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      reg.update().catch(function () {});
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') reg.update().catch(function () {});
+      });
+    }).catch(function () {});
+  });
 }
 </script>
 <!-- Mobile + per-exercise Done (added 2026-12-23) -->
