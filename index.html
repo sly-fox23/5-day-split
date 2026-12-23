@@ -1216,5 +1216,193 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
+<!-- Mobile + per-exercise Done (added 2026-12-23) -->
+<style>
+  html { -webkit-tap-highlight-color: transparent; }
+  body { overflow-x: hidden; }
+  button, label, input { touch-action: manipulation; }
+  img { max-width: 100%; height: auto; }
+
+  /* Per-exercise Done button */
+  .ex-done-btn {
+    flex-shrink: 0; align-self: center;
+    min-width: 84px; min-height: 48px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1.5px solid var(--positive, #0ebc5f);
+    background: transparent; color: var(--positive, #0ebc5f);
+    font: inherit; font-size: 15px; font-weight: 650;
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+  }
+  .ex-done-btn:active { transform: scale(0.97); }
+  .dense-row.ex-done .ex-done-btn {
+    background: var(--positive, #0ebc5f); color: #fff; border-color: transparent;
+  }
+
+  /* Gray out a finished exercise */
+  .dense-row { transition: opacity 200ms ease, filter 200ms ease; border-radius: 12px; }
+  .dense-row.ex-done .ex-main,
+  .dense-row.ex-done .ex-rx { opacity: 0.42; filter: grayscale(1); }
+  .dense-row.ex-done .ex-name { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+  /* The exercise you're up to */
+  .dense-row.ex-next {
+    background: color-mix(in srgb, var(--positive, #0ebc5f) 9%, transparent);
+    box-shadow: inset 3px 0 0 var(--positive, #0ebc5f);
+    padding-left: 10px; padding-right: 6px;
+  }
+  .ex-next-pill {
+    display: inline-block; margin-left: 8px; vertical-align: 2px;
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--positive, #0ebc5f); color: #fff;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Day progress count */
+  .day-ex-count {
+    font-size: 13px; font-weight: 650; color: var(--on-surface-variant);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  /* Whole day done: gray the whole card (keep the toggle readable) */
+  .day-card.is-done h3,
+  .day-card.is-done .item-value,
+  .day-card.is-done .ex-list { opacity: 0.45; filter: grayscale(1); }
+  .day-card.is-done .ex-next { background: transparent; box-shadow: none; }
+  .day-card.is-done .ex-next-pill { display: none; }
+
+  /* Mobile layout */
+  @media (max-width: 640px) {
+    .dense-row { flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; }
+    .dense-row .ex-main { flex: 1 1 100%; min-width: 0; }
+    .ex-name { font-size: 16.5px; line-height: 1.35; overflow-wrap: break-word; }
+    .ex-muscle { font-size: 14px; }
+    .dense-row .ex-rx { flex: 1 1 auto; text-align: left; font-size: 15.5px; }
+    .dense-row .ex-rx span { display: inline; margin-left: 8px; font-size: 13.5px; }
+    .ex-done-btn { min-width: 104px; min-height: 52px; font-size: 16px; }
+    .day-toggle { min-height: 48px; padding: 10px 16px; font-size: 14.5px; }
+    .day-check { width: 22px; height: 22px; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    .sticky-bar { padding: 10px 14px; }
+    main.lumi-root { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  }
+</style>
+<script>
+(function () {
+  var EX_KEY = "herculou-5day-split-exercises-v1";
+  var exState = {};
+  try { exState = JSON.parse(window.localStorage.getItem(EX_KEY) || "{}") || {}; } catch (e) { exState = {}; }
+  function saveEx() {
+    try { window.localStorage.setItem(EX_KEY, JSON.stringify(exState)); } catch (e) {}
+  }
+
+  var syncing = false;
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".day-card"));
+
+  cards.forEach(function (card) {
+    var dayKey = card.getAttribute("data-day") || "";
+    var rows = Array.prototype.slice.call(card.querySelectorAll(".dense-row"));
+    var dayCheck = card.querySelector(".day-check");
+
+    // Day progress count next to the toggle
+    var countEl = document.createElement("span");
+    countEl.className = "day-ex-count";
+    var head = card.querySelector(".day-head");
+    if (head) head.appendChild(countEl);
+
+    rows.forEach(function (row, i) {
+      var key = dayKey + ":" + i;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ex-done-btn";
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = "Done";
+      row.appendChild(btn);
+      btn.addEventListener("click", function () {
+        exState[key] = !exState[key];
+        if (!exState[key]) delete exState[key];
+        saveEx();
+        renderCard();
+        syncDayFromExercises();
+      });
+    });
+
+    function doneCount() {
+      return rows.filter(function (_, i) { return exState[dayKey + ":" + i]; }).length;
+    }
+
+    function renderCard() {
+      var nextMarked = false;
+      rows.forEach(function (row, i) {
+        var done = Boolean(exState[dayKey + ":" + i]);
+        row.classList.toggle("ex-done", done);
+        var btn = row.querySelector(".ex-done-btn");
+        if (btn) {
+          btn.textContent = done ? "✓ Done" : "Done";
+          btn.setAttribute("aria-pressed", done ? "true" : "false");
+        }
+        var isNext = !done && !nextMarked;
+        if (isNext) nextMarked = true;
+        row.classList.toggle("ex-next", isNext);
+        var pill = row.querySelector(".ex-next-pill");
+        if (isNext && !pill) {
+          pill = document.createElement("span");
+          pill.className = "ex-next-pill";
+          pill.textContent = "Up next";
+          var nameEl = row.querySelector(".ex-name");
+          if (nameEl) nameEl.appendChild(pill);
+        } else if (!isNext && pill) {
+          pill.remove();
+        }
+      });
+      countEl.textContent = doneCount() + " / " + rows.length + " exercises";
+    }
+
+    function syncDayFromExercises() {
+      if (!dayCheck || syncing) return;
+      var allDone = rows.length > 0 && doneCount() === rows.length;
+      if (allDone !== dayCheck.checked) {
+        syncing = true;
+        dayCheck.checked = allDone;
+        dayCheck.dispatchEvent(new Event("change", { bubbles: true }));
+        syncing = false;
+      }
+    }
+
+    // Manual day toggle: checking it finishes every exercise; unchecking clears them
+    if (dayCheck) {
+      dayCheck.addEventListener("change", function () {
+        if (syncing) return;
+        rows.forEach(function (_, i) {
+          var key = dayKey + ":" + i;
+          if (dayCheck.checked) exState[key] = true; else delete exState[key];
+        });
+        saveEx();
+        renderCard();
+      });
+    }
+
+    card._renderExercises = renderCard;
+    renderCard();
+    // If the day was already marked done in a previous visit, reflect it per-exercise
+    if (dayCheck && dayCheck.checked && doneCount() === 0) {
+      rows.forEach(function (_, i) { exState[dayKey + ":" + i] = true; });
+      saveEx();
+      renderCard();
+    }
+  });
+
+  // Reset Week also clears per-exercise progress
+  var resetBtn = document.getElementById("reset-week-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      exState = {};
+      saveEx();
+      cards.forEach(function (card) { if (card._renderExercises) card._renderExercises(); });
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
