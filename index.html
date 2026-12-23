@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#faf9f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="5-Day Split">
+<meta name="apple-mobile-web-app-title" content="5-Day Split">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22%230f0f0f%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2264%22%20width%3D%2222%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%230ebc5f%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%2264%22%20width%3D%2222%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%230ebc5f%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2284%22%20width%3D%2280%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2276%22%20width%3D%2214%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22158%22%20y%3D%2276%22%20width%3D%2214%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2244%22%20fill%3D%22%230f0f0f%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2264%22%20width%3D%2222%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%230ebc5f%22%2F%3E%3Crect%20x%3D%22136%22%20y%3D%2264%22%20width%3D%2222%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%230ebc5f%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%2284%22%20width%3D%2280%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2276%22%20width%3D%2214%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22158%22%20y%3D%2276%22%20width%3D%2214%22%20height%3D%2240%22%20rx%3D%225%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<title>5-Day Hypertrophy Split (Expanded from @herculou’s Reel)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.55);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+  --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+[data-theme="dark"] {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b, .emph { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+  .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.item-stack { width: 100%; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.item {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-l); padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: background-color 180ms var(--ease), opacity 180ms var(--ease);
+}
+.item > .tag:first-child { margin-inline-start: -10px; margin-bottom: 2px; }
+.item h3 {
+  font-size: 20px; line-height: 26px; font-weight: 380;
+  font-variation-settings: "wght" 380, "ROND" 20; margin: 0;
+}
+.item-value { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); margin: 0 0 6px; }
+.meta { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+/* Day-completion tracking controls */
+.section-head-row {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px;
+}
+.section-head-row h2 { margin: 0; }
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; line-height: 17px; font-weight: 540; font-variant-numeric: tabular-nums;
+  padding: 4px 12px; border-radius: var(--r-pill);
+  background: var(--surface-dim); color: var(--on-surface);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.progress-pill.is-complete {
+  background: var(--positive-bg); color: var(--positive);
+}
+.progress-track {
+  width: 100%; height: 6px; border-radius: var(--r-pill);
+  background: var(--surface-dim); overflow: hidden; margin-bottom: 14px;
+}
+.progress-fill {
+  height: 100%; width: 0%; border-radius: var(--r-pill);
+  background: var(--positive);
+  transition: width 220ms var(--ease);
+}
+.day-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.day-head .tag { margin-inline-start: -10px; }
+.day-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; user-select: none;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 5px 12px; border-radius: var(--r-pill);
+  background: var(--surface-dim); color: var(--on-surface);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.day-toggle:hover { background: var(--surface-high); }
+.day-check {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px; margin: 0; border-radius: 50%;
+  border: 1.5px solid var(--stroke); background: var(--surface-bright);
+  display: inline-grid; place-content: center; flex-shrink: 0; cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.day-check::after {
+  content: ""; width: 8px; height: 5px;
+  border-left: 1.8px solid #ffffff; border-bottom: 1.8px solid #ffffff;
+  transform: rotate(-45deg) translate(0.5px, -0.5px) scale(0);
+  transition: transform 140ms var(--ease);
+}
+.day-check:checked {
+  background: var(--positive); border-color: var(--positive);
+}
+.day-check:checked::after { transform: rotate(-45deg) translate(0.5px, -0.5px) scale(1); }
+.item.is-done {
+  background: var(--positive-bg);
+}
+.item.is-done .day-toggle {
+  background: var(--surface-bright); color: var(--positive);
+}
+.item.is-done h3 {
+  color: var(--on-surface);
+}
+.item.is-done .ex-list {
+  opacity: 0.72;
+}
+.reset-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 16px 20px; border-radius: var(--r-l);
+  background: var(--surface-bright);
+}
+.reset-btn {
+  appearance: none; -webkit-appearance: none; border: 1px solid var(--stroke);
+  background: var(--surface-dim); color: var(--on-surface);
+  font: 540 14px/20px var(--ff-sans);
+  padding: 8px 16px; border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.reset-btn:hover { background: var(--surface-high); }
+.reset-btn:active { transform: translateY(1px); }
+.progress-badges {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.streak-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; line-height: 17px; font-weight: 540; font-variant-numeric: tabular-nums;
+  padding: 4px 12px; border-radius: var(--r-pill);
+  background: var(--accent-bg); color: #1957b8;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .streak-pill { color: var(--accent); }
+}
+[data-theme="dark"] .streak-pill { color: var(--accent); }
+.streak-pill.is-active {
+  background: var(--positive-bg); color: var(--positive);
+}
+.week-complete-note {
+  font-size: 13px; line-height: 18px; color: var(--positive);
+  font-weight: 540; margin: -6px 0 14px;
+}
+.week-complete-note[hidden] { display: none; }
+.reset-actions {
+  display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.reset-streak-btn {
+  appearance: none; -webkit-appearance: none; border: 0; background: transparent;
+  color: var(--on-surface-variant);
+  font: 500 13px/18px var(--ff-sans);
+  padding: 6px 8px; border-radius: var(--r-pill);
+  text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.22em;
+  cursor: pointer;
+  transition: color 160ms var(--ease);
+}
+.reset-streak-btn:hover { color: var(--error); }
+.callout {
+  width: 100%; margin: 0;
+  background: var(--surface-dim); border-radius: var(--r-well); padding: 14px 16px;
+  font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout--warn { background: var(--warning-bg); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout--info { background: var(--accent-bg); }
+.callout--info .callout-title { color: var(--on-surface); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; }
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+  .fact { border-radius: 18px; padding: 12px 14px; }
+  .fact b { font-size: 20px; line-height: 26px; }
+}
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.src-pill {
+  display: inline-block; vertical-align: middle; margin-inline-start: 6px;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--surface-dim); color: var(--on-surface-variant);
+}
+.src-pill--added {
+  background: var(--accent-bg); color: #1957b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .src-pill--added { color: var(--accent); }
+}
+[data-theme="dark"] .src-pill--added { color: var(--accent); }
+.src-pill--cardio {
+  background: var(--positive-bg); color: var(--positive);
+}
+.dense-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.dense-row + .dense-row { border-top: 1px solid var(--on-surface-low); }
+.ex-main { min-width: 0; flex: 1; }
+.ex-name { font-size: 15px; line-height: 21px; font-weight: 540; }
+.ex-muscle { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+.ex-rx { text-align: right; flex-shrink: 0; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-rx span { display: block; font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+/* Open uncontained table (bleeds right only) */
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+th.num { white-space: nowrap; text-align: right; }
+tr.total-row td { border-top: 1px solid var(--stroke); font-weight: 540; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.diagram-grid {
+  width: 100%; margin: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+@container lumi (max-width: 440px) {
+  .diagram-grid { grid-template-columns: 1fr; }
+}
+.diagram-card {
+  width: 100%; margin: 0; min-width: 0;
+  background: var(--surface-bright); border-radius: var(--r-l); padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.diagram-frame {
+  width: 100%; aspect-ratio: 4 / 3;
+  background: #ffffff; border-radius: var(--r-sub); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 6px;
+}
+.diagram-frame img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+}
+.diagram-card figcaption {
+  display: flex; flex-direction: column; gap: 2px;
+  font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin: 0;
+}
+.diagram-title { font-size: 14px; line-height: 19px; font-weight: 540; color: var(--on-surface); }
+.diagram-note { font-size: 13px; line-height: 17px; color: var(--warning); }
+.added-list { padding-left: 20px; font-size: 14px; line-height: 20px; color: var(--on-surface); margin: 6px 0 0; }
+.added-list li { margin-bottom: 4px; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+.item--rest { background: var(--surface-dim); }
+
+/* Sticky mobile-friendly progress & streak header */
+.sticky-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--on-surface-low);
+  padding: 10px 16px;
+}
+.sticky-bar-inner {
+  max-width: 680px; margin-inline: auto;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.sticky-bar-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.sticky-bar .progress-track { margin-bottom: 0; }
+.sticky-bar .week-complete-note { margin: 0; }
+.day-toggle { min-height: 44px; padding: 8px 14px; }
+.reset-btn { min-height: 44px; padding: 10px 18px; }
+.reset-streak-btn { min-height: 44px; padding: 8px 12px; display: inline-flex; align-items: center; }
+@media (min-width: 560px) {
+  .sticky-bar { padding: 12px 24px; }
+  main.lumi-root { padding-top: 32px; }
+}
+@media (max-width: 559px) {
+  main.lumi-root { padding-top: 24px; }
+}
+.diagram-cue {
+  font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 2px;
+}
+.diagram-cue strong { color: var(--on-surface); font-weight: 540; }
+
+.sticky-actions {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.install-btn {
+  appearance: none; -webkit-appearance: none; border: 0;
+  background: var(--on-surface); color: var(--surface);
+  font: 540 13px/17px var(--ff-sans);
+  min-height: 36px; padding: 6px 14px; border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: opacity 160ms var(--ease);
+}
+.install-btn:hover { opacity: 0.86; }
+.install-btn[hidden] { display: none; }
+.install-tip {
+  font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin: 0;
+}
+.install-tip[hidden] { display: none; }
+</style>
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header class="sticky-bar" aria-label="Weekly progress tracker">
+  <div class="sticky-bar-inner">
+    <div class="sticky-bar-top">
+      <span class="progress-pill" id="progress-pill" aria-live="polite"><span id="progress-count">0 / 5</span> days done</span>
+      <div class="sticky-actions">
+        <span class="streak-pill" id="streak-pill" aria-live="polite">Streak: <span id="streak-count">0 weeks</span></span>
+        <button type="button" class="install-btn" id="install-app-btn" hidden>Install App</button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="week-complete-note" id="week-complete-note" hidden>Week complete — streak updated! Tap Reset Week when you start your next week.</p>
+    <p class="install-tip" id="install-tip">Chrome install: <strong>Menu &rarr; Cast, save, and share &rarr; Install page as app</strong> (or host over HTTPS for the one-tap Install button).</p>
+  </div>
+</header>
+<main class="lumi-root">
+  <header>
+    <h1>5-day hypertrophy split (expanded from @herculou’s reel)</h1>
+    <p class="intro">All 10 original @herculou reel exercises plus 7 balanced additions in a compound-first Push / Pull / Legs / Rest / Upper / Lower / Rest plan with post-workout cardio finishers.</p>
+  </header>
+
+  <section aria-label="Plan summary">
+    <div class="facts">
+      <div class="fact"><b>5</b><span>Training days / wk</span></div>
+      <div class="fact"><b>17</b><span>Total exercises</span></div>
+      <div class="fact"><b>2×</b><span>Muscle frequency</span></div>
+      <div class="fact"><b>90</b><span>Working sets / wk</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What changed from the original reel</h2>
+    <p>Every exercise demonstrated by <strong>@herculou</strong> remains in the schedule (tagged <span class="src-pill">Reel</span>). Seven evidence-based additions (tagged <span class="src-pill src-pill--added">Added</span>) fill the gaps—upper chest, horizontal pulling, rear delts, heavy lower-body compounding, knee-flexion hamstrings, and long-head/supinated arm balance—while preserving practical 40–55 minute sessions.</p>
+    <div class="callout callout--info">
+      <div class="callout-title">Volume and audio note</div>
+      <div>The reel caption and sampled frames contained no sets, reps, rest windows, or split, and audio was muted in the browser. All sets, reps, and rest intervals below are hypertrophy defaults using strict compound-before-isolation ordering.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Day-by-day 5-day schedule</h2>
+    <div class="item-stack">
+
+      <article class="item day-card" data-day="day1">
+        <div class="day-head">
+          <span class="tag">Day 1 · Push</span>
+          <label class="day-toggle">
+            <input type="checkbox" class="day-check" data-day="day1" aria-label="Mark Day 1 Push as done">
+            <span class="day-toggle-label">Mark done</span>
+          </label>
+        </div>
+        <h3>Chest, side delts &amp; triceps</h3>
+        <p class="item-value tnum">16 working sets &middot; ~40–45 min &middot; +30 min cardio</p>
+        <div class="ex-list">
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Incline Dumbbell / Machine Chest Press (30–45°)<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Upper chest (primary compound)</div>
+            </div>
+            <div class="ex-rx">3 × 8–10<span>2–3 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">1. Seated Plate-Loaded Chest Press Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Mid chest (compound)</div>
+            </div>
+            <div class="ex-rx">3 × 8–10<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">2. Seated Chest Fly / Pec Deck Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Chest (stretched isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–15<span>90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">3. Seated Dumbbell Lateral Raises<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Shoulders / side delts (isolation)</div>
+            </div>
+            <div class="ex-rx">4 × 12–15<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">6. Cable Tricep Rope Pushdown<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Triceps lateral &amp; medial heads (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–15<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Elliptical (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Low-impact conditioning (after lifting)</div>
+            </div>
+            <div class="ex-rx">20 min<span>steady pace</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">StairMaster (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Lower-impact incline cardio (2×/wk on upper days)</div>
+            </div>
+            <div class="ex-rx">10 min<span>moderate pace</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item day-card" data-day="day2">
+        <div class="day-head">
+          <span class="tag">Day 2 · Pull</span>
+          <label class="day-toggle">
+            <input type="checkbox" class="day-check" data-day="day2" aria-label="Mark Day 2 Pull as done">
+            <span class="day-toggle-label">Mark done</span>
+          </label>
+        </div>
+        <h3>Lats, mid-back, rear delts, biceps &amp; lower back</h3>
+        <p class="item-value tnum">16 working sets &middot; ~40–45 min &middot; +20 min cardio</p>
+        <div class="ex-list">
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">4. Wide-Grip Lat Pulldown<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Lats (vertical pull compound)</div>
+            </div>
+            <div class="ex-rx">4 × 8–12<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Chest-Supported Row / Seated Cable Row<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Mid-back, rhomboids &amp; mid-traps (horizontal pull)</div>
+            </div>
+            <div class="ex-rx">3 × 8–12<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Reverse Pec Deck / Cable Face Pull<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Rear delts (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 12–15<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">7. Cable Hammer Curl (rope attachment)<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Biceps, brachialis &amp; forearms (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–14<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">5. Weighted Back Extension / Hyperextension<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Lower back &amp; posterior chain (plate held to chest, placed last)</div>
+            </div>
+            <div class="ex-rx">3 × 10–12<span>90–120 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Elliptical (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Low-impact conditioning (after lifting)</div>
+            </div>
+            <div class="ex-rx">20 min<span>steady pace</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item day-card" data-day="day3">
+        <div class="day-head">
+          <span class="tag">Day 3 · Legs &amp; Core</span>
+          <label class="day-toggle">
+            <input type="checkbox" class="day-check" data-day="day3" aria-label="Mark Day 3 Legs and Core as done">
+            <span class="day-toggle-label">Mark done</span>
+          </label>
+        </div>
+        <h3>Quads, hamstrings, calves &amp; abs</h3>
+        <p class="item-value tnum">17 working sets &middot; ~45 min &middot; +20 min cardio</p>
+        <div class="ex-list">
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Leg Press / Hack Squat (or Barbell Squat)<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Quads &amp; glutes (primary compound)</div>
+            </div>
+            <div class="ex-rx">4 × 8–12<span>2–3 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Seated / Lying Leg Curl<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Hamstrings (knee-flexion isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–14<span>90–120 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">8. Seated Leg Extension Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Quads (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 12–15<span>90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">9. Standing Calf Raise Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Calves (isolation)</div>
+            </div>
+            <div class="ex-rx">4 × 10–15<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">10. Seated Ab Crunch Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Abs (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 12–15<span>60 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Elliptical (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Low-impact conditioning (after lifting)</div>
+            </div>
+            <div class="ex-rx">20 min<span>steady pace</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item item--rest">
+        <span class="tag">Day 4 · Rest</span>
+        <h3>Mid-week recovery</h3>
+        <p class="meta">No lifting. Optional 20–30 min easy walk or light mobility work to clear soreness before Day 5.</p>
+      </article>
+
+      <article class="item day-card" data-day="day5">
+        <div class="day-head">
+          <span class="tag">Day 5 · Upper</span>
+          <label class="day-toggle">
+            <input type="checkbox" class="day-check" data-day="day5" aria-label="Mark Day 5 Upper as done">
+            <span class="day-toggle-label">Mark done</span>
+          </label>
+        </div>
+        <h3>Upper/mid chest, back, delts &amp; arms</h3>
+        <p class="item-value tnum">22 working sets &middot; ~50–55 min &middot; +30 min cardio</p>
+        <div class="ex-list">
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Incline Dumbbell / Machine Chest Press (30–45°)<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Upper chest (compound)</div>
+            </div>
+            <div class="ex-rx">3 × 6–10<span>2–3 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Chest-Supported Row / Seated Cable Row<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Mid-back, rhomboids &amp; mid-traps (horizontal pull)</div>
+            </div>
+            <div class="ex-rx">3 × 8–12<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">1. Seated Plate-Loaded Chest Press Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Mid chest (compound)</div>
+            </div>
+            <div class="ex-rx">2 × 8–10<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">4. Wide-Grip Lat Pulldown<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Lats (vertical pull compound)</div>
+            </div>
+            <div class="ex-rx">2 × 8–12<span>2 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">2. Seated Chest Fly / Pec Deck Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Chest (isolation)</div>
+            </div>
+            <div class="ex-rx">2 × 12–15<span>90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">3. Seated Dumbbell Lateral Raises<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Shoulders / side delts (isolation)</div>
+            </div>
+            <div class="ex-rx">2 × 15–20<span>60 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Reverse Pec Deck / Cable Face Pull<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Rear delts (isolation)</div>
+            </div>
+            <div class="ex-rx">2 × 15–20<span>60 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Overhead Cable Tricep Extension<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Triceps long head (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–14<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Supinated Dumbbell / Cable Bicep Curl<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Biceps (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–14<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Elliptical (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Low-impact conditioning (after lifting)</div>
+            </div>
+            <div class="ex-rx">20 min<span>steady pace</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">StairMaster (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Lower-impact incline cardio (2×/wk on upper days)</div>
+            </div>
+            <div class="ex-rx">10 min<span>moderate pace</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item day-card" data-day="day6">
+        <div class="day-head">
+          <span class="tag">Day 6 · Lower &amp; Posterior</span>
+          <label class="day-toggle">
+            <input type="checkbox" class="day-check" data-day="day6" aria-label="Mark Day 6 Lower and Posterior as done">
+            <span class="day-toggle-label">Mark done</span>
+          </label>
+        </div>
+        <h3>Quads, hamstrings, calves, abs &amp; lower back</h3>
+        <p class="item-value tnum">19 working sets &middot; ~45–50 min &middot; +20 min cardio</p>
+        <div class="ex-list">
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Leg Press / Hack Squat (or Barbell Squat)<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Quads &amp; glutes (primary compound)</div>
+            </div>
+            <div class="ex-rx">4 × 8–12<span>2–3 min rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Seated / Lying Leg Curl<span class="src-pill src-pill--added">Added</span></div>
+              <div class="ex-muscle">Hamstrings (knee-flexion isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 10–14<span>90–120 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">8. Seated Leg Extension Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Quads (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 12–15<span>90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">9. Standing Calf Raise Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Calves (isolation)</div>
+            </div>
+            <div class="ex-rx">4 × 10–15<span>60–90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">10. Seated Ab Crunch Machine<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Abs (isolation)</div>
+            </div>
+            <div class="ex-rx">3 × 12–15<span>60 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">5. Weighted Back Extension / Hyperextension<span class="src-pill">Reel</span></div>
+              <div class="ex-muscle">Lower back &amp; posterior chain (plate held to chest, placed last)</div>
+            </div>
+            <div class="ex-rx">2 × 12–15<span>90 sec rest</span></div>
+          </div>
+          <div class="dense-row">
+            <div class="ex-main">
+              <div class="ex-name">Elliptical (post-workout)<span class="src-pill src-pill--cardio">Cardio</span></div>
+              <div class="ex-muscle">Low-impact conditioning (after lifting)</div>
+            </div>
+            <div class="ex-rx">20 min<span>steady pace</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="item item--rest">
+        <span class="tag">Day 7 · Rest</span>
+        <h3>Full recovery</h3>
+        <p class="meta">Complete rest before restarting Day 1. Aim for 7–9 hours of sleep and consistent protein intake.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Weekly set totals</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Muscle group</th>
+            <th>Exercises (Reel vs. Added)</th>
+            <th class="num">Freq</th>
+            <th class="num">Sets / wk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Back &amp; posterior</td>
+            <td>Lat pulldown (6, Reel), Row (6, Added), Back ext. (5, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">17</td>
+          </tr>
+          <tr>
+            <td>Chest</td>
+            <td>Incline press (6, Added), Chest press (5, Reel), Pec deck (5, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">16</td>
+          </tr>
+          <tr>
+            <td>Quads</td>
+            <td>Leg press / hack squat (8, Added), Leg ext. (6, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">14</td>
+          </tr>
+          <tr>
+            <td>Calves</td>
+            <td>Standing calf raise (8, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">8</td>
+          </tr>
+          <tr>
+            <td>Hamstrings</td>
+            <td>Seated / lying leg curl (6, Added)</td>
+            <td class="num">2×</td>
+            <td class="num">6</td>
+          </tr>
+          <tr>
+            <td>Side delts</td>
+            <td>Seated DB lateral raise (6, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">6</td>
+          </tr>
+          <tr>
+            <td>Triceps (direct)</td>
+            <td>Rope pushdown (3, Reel), Overhead ext. (3, Added)</td>
+            <td class="num">2×</td>
+            <td class="num">6</td>
+          </tr>
+          <tr>
+            <td>Biceps (direct)</td>
+            <td>Hammer curl (3, Reel), Supinated curl (3, Added)</td>
+            <td class="num">2×</td>
+            <td class="num">6</td>
+          </tr>
+          <tr>
+            <td>Abs</td>
+            <td>Seated ab crunch (6, Reel)</td>
+            <td class="num">2×</td>
+            <td class="num">6</td>
+          </tr>
+          <tr>
+            <td>Rear delts</td>
+            <td>Reverse pec deck / face pull (5, Added)</td>
+            <td class="num">2×</td>
+            <td class="num">5</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total</td>
+            <td>10 original reel + 7 added exercises</td>
+            <td class="num">5 d/wk</td>
+            <td class="num">90</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta" style="margin-top: 8px;">Direct arm sets exclude indirect stimulus from pressing (11 sets) and pulling (12 sets).</p>
+    <div class="callout callout--info" style="margin-top: 12px;">
+      <div class="callout-title">Weekly cardio summary · 120 min total</div>
+      <div><strong>100 min Elliptical</strong> (20 min after all 5 lifting sessions) + <strong>20 min StairMaster</strong> (10 min on Day 1 Push &amp; Day 5 Upper) = <strong>120 min total cardio/week</strong>. Doing cardio after lifting preserves strength and hypertrophy output, and placing StairMaster on non-consecutive upper-body days keeps legs fresh before Day 3 Legs and Day 6 Lower (move either StairMaster session to any two preferred days). Resistance volume remains <strong>90 working sets/week</strong>.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Exercise form reference (original reel)</h2>
+    <p class="meta" style="margin-bottom: 12px;">All 10 verified start-and-end position diagrams for the original @herculou reel exercises.</p>
+    <div class="diagram-grid">
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://www.repcountapp.com/images/exercises/chest-press.jpg" alt="Seated Plate-Loaded Chest Press Machine start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">1. Seated Chest Press Machine</span>
+          <span class="diagram-cue"><strong>Start:</strong> Back flat, handles near mid-chest, elbows ~70–90°. <strong>End:</strong> Press to soft elbow lock; shoulders pinned back.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://www.repcountapp.com/images/exercises/machine-chest-fly.jpg" alt="Seated Chest Fly Pec Deck Machine start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">2. Seated Chest Fly / Pec Deck</span>
+          <span class="diagram-cue"><strong>Start:</strong> Handles wide at chest height, slight elbow bend. <strong>End:</strong> Bring hands together in front of chest and squeeze pecs.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://workoutlabs.com/wp-content/uploads/watermarked/Seated_Lateral_Dumbbell_Raise_F_WorkoutLabs.png" alt="Seated Dumbbell Lateral Raises start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">3. Seated Dumbbell Lateral Raises</span>
+          <span class="diagram-cue"><strong>Start:</strong> Seated tall, dumbbells at hips, palms inward. <strong>End:</strong> Raise slightly forward to shoulder height, palms down.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://s3assets.skimble.com/assets/1052327/image_full.jpg" alt="Wide-Grip Lat Pulldown start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">4. Wide-Grip Lat Pulldown</span>
+          <span class="diagram-cue"><strong>Start:</strong> Thighs locked, wide overhand grip, arms overhead. <strong>End:</strong> Pull bar to upper chest; drive elbows down and in.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://workoutlabs.com/wp-content/uploads/watermarked/Back_Extensions_F_WorkoutLabs.png" alt="Weighted Back Extension Hyperextension start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">5. Weighted Back Extension</span>
+          <span class="diagram-cue"><strong>Start:</strong> Hips above pad, torso hinged down, neutral spine. <strong>End:</strong> Extend hips to a straight head-to-heel line.</span>
+          <span class="diagram-note">Diagram shows bodyweight; hug a weight plate to your chest as shown in the reel.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://www.hevyapp.com/wp-content/uploads/02001101-Cable-Pushdown-with-rope-attachment_Upper-Arms_small.jpg" alt="Cable Tricep Rope Pushdown start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">6. Cable Tricep Rope Pushdown</span>
+          <span class="diagram-cue"><strong>Start:</strong> Slight lean, elbows pinned to ribs, bent past 90°. <strong>End:</strong> Extend straight down and flare rope apart at hips.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://www.repcountapp.com/images/exercises/cable-hammer-curl.jpg" alt="Cable Hammer Curl with rope attachment start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">7. Cable Hammer Curl (rope)</span>
+          <span class="diagram-cue"><strong>Start:</strong> Low pulley, neutral grip, arms straight down. <strong>End:</strong> Curl forearms up with elbows stationary at sides.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://gymgeek.com/wp-content/uploads/2024/02/machine-leg-extensions.png" alt="Seated Leg Extension Machine start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">8. Seated Leg Extension Machine</span>
+          <span class="diagram-cue"><strong>Start:</strong> Back against pad, knees ~90°, pad above ankles. <strong>End:</strong> Extend legs straight out; lower slowly.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://weighttraining.guide/wp-content/uploads/2016/10/Lever-Standing-Calf-Raise-resized.png" alt="Standing Calf Raise Machine start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">9. Standing Calf Raise Machine</span>
+          <span class="diagram-cue"><strong>Start:</strong> Balls of feet on edge, heels dropped low for stretch. <strong>End:</strong> Drive straight up to peak height on toes.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="diagram-card">
+        <div class="diagram-frame">
+          <img src="https://weighttraining.guide/wp-content/uploads/2017/08/machine-seated-crunch-resized.png" alt="Seated Ab Crunch Machine start and end form diagram" referrerpolicy="no-referrer" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="diagram-title">10. Seated Ab Crunch Machine</span>
+          <span class="diagram-cue"><strong>Start:</strong> Seated tall, handles over shoulders, spine neutral. <strong>End:</strong> Curl ribcage down toward pelvis; keep hips planted.</span>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <div class="callout callout--warn" style="margin-top: 12px;">
+      <div class="callout-title">Added exercises (no embedded diagrams yet)</div>
+      <div>These 7 newly added movements are not yet paired with form diagrams:</div>
+      <ul class="added-list">
+        <li>Incline Dumbbell / Machine Chest Press (30–45°)</li>
+        <li>Chest-Supported Row / Seated Cable Row</li>
+        <li>Reverse Pec Deck / Cable Face Pull</li>
+        <li>Leg Press / Hack Squat (or Barbell Squat)</li>
+        <li>Seated / Lying Leg Curl</li>
+        <li>Overhead Cable Tricep Extension</li>
+        <li>Supinated Dumbbell / Cable Bicep Curl</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why this split works</h2>
+    <div class="dual">
+      <div>
+        <span class="tag tag--pos">Structure rationale</span>
+        <p><strong>Compound-first ordering:</strong> Multi-joint presses, rows, pulldowns, and leg compounds open every session while energy is highest; isolations follow. Weighted Back Extension sits last on Pull and Lower days so lower-back fatigue never limits heavy lifting.</p>
+        <p><strong>Balanced 2× frequency:</strong> Every muscle group gets hit twice weekly with 72–96 hours of recovery between repeat sessions, keeping weekly volume in the hypertrophy sweet spot (90 total sets).</p>
+      </div>
+      <div>
+        <span class="tag">Effort &amp; progression</span>
+        <p><strong>Proximity to failure:</strong> Push working sets to 1–3 reps in reserve (RIR) with controlled 2–3 second lowering phases, especially on leg curls, leg extensions, pec deck, and overhead tricep extensions.</p>
+        <p><strong>Double progression:</strong> Stay at the same weight until you hit the top of the rep range on all sets with clean form, then increase load by the smallest increment (2.5–5 lb or one plate) and rebuild.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Reset weekly progress">
+    <div class="reset-row">
+      <div class="meta" id="reset-summary">Start a fresh training week by clearing all checked days.</div>
+      <div class="reset-actions">
+        <button type="button" class="reset-btn" id="reset-week-btn">Reset Week</button>
+        <button type="button" class="reset-streak-btn" id="reset-streak-btn">Reset Streak</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.instagram.com/reel/DfactHXopeT/?knvt=bmZldDIyeTRkbG9t" target="_blank" rel="noopener noreferrer">Instagram Reel by @herculou</a> — original German caption and visually demonstrated exercises inspected on December 22, 2026.</li>
+      <li>Form diagrams linked from <a href="https://www.repcountapp.com/" target="_blank" rel="noopener noreferrer">RepCount</a>, <a href="https://workoutlabs.com/" target="_blank" rel="noopener noreferrer">WorkoutLabs</a>, <a href="https://www.skimble.com/" target="_blank" rel="noopener noreferrer">Skimble</a>, <a href="https://www.hevyapp.com/" target="_blank" rel="noopener noreferrer">Hevy</a>, <a href="https://gymgeek.com/" target="_blank" rel="noopener noreferrer">GymGeek</a>, and <a href="https://weighttraining.guide/" target="_blank" rel="noopener noreferrer">Weight Training Guide</a>.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(function () {
+  var STORAGE_KEY = "herculou-5day-split-completed-v1";
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".day-check"));
+  var countEl = document.getElementById("progress-count");
+  var pillEl = document.getElementById("progress-pill");
+  var streakEl = document.getElementById("streak-count");
+  var streakPillEl = document.getElementById("streak-pill");
+  var completeNoteEl = document.getElementById("week-complete-note");
+  var fillEl = document.getElementById("progress-fill");
+  var resetBtn = document.getElementById("reset-week-btn");
+  var resetStreakBtn = document.getElementById("reset-streak-btn");
+  var resetSummary = document.getElementById("reset-summary");
+  var total = checkboxes.length;
+
+  function defaultState() {
+    return { days: {}, streak: 0, currentWeekCounted: false };
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return defaultState();
+      // Support migrating legacy flat { day1: true, ... } format
+      if (parsed.days && typeof parsed.days === "object") {
+        var st = parseInt(parsed.streak, 10);
+        return {
+          days: parsed.days,
+          streak: isNaN(st) || st < 0 ? 0 : st,
+          currentWeekCounted: Boolean(parsed.currentWeekCounted)
+        };
+      }
+      var legacyDays = {};
+      checkboxes.forEach(function (cb) {
+        var k = cb.getAttribute("data-day");
+        if (k && parsed[k]) legacyDays[k] = true;
+      });
+      return { days: legacyDays, streak: 0, currentWeekCounted: false };
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState(state) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage errors in sandboxed/private contexts
+    }
+  }
+
+  var state = loadState();
+
+  function formatWeeks(n) {
+    return n + (n === 1 ? " week" : " weeks");
+  }
+
+  function renderUI() {
+    var done = 0;
+    checkboxes.forEach(function (cb) {
+      var card = cb.closest(".day-card");
+      var labelEl = cb.parentElement ? cb.parentElement.querySelector(".day-toggle-label") : null;
+      if (cb.checked) {
+        done += 1;
+        if (card) card.classList.add("is-done");
+        if (labelEl) labelEl.textContent = "Done";
+      } else {
+        if (card) card.classList.remove("is-done");
+        if (labelEl) labelEl.textContent = "Mark done";
+      }
+    });
+
+    var weekComplete = done === total && total > 0;
+    if (countEl) countEl.textContent = done + " / " + total;
+    if (pillEl) pillEl.classList.toggle("is-complete", weekComplete);
+    if (fillEl) fillEl.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + "%";
+    if (streakEl) streakEl.textContent = formatWeeks(state.streak);
+    if (streakPillEl) streakPillEl.classList.toggle("is-active", state.streak > 0);
+    if (completeNoteEl) {
+      completeNoteEl.hidden = !weekComplete;
+    }
+
+    if (resetSummary) {
+      if (weekComplete) {
+        resetSummary.textContent = "All 5 days completed (" + formatWeeks(state.streak) + " streak). Reset Week clears checkboxes while keeping your streak.";
+      } else if (done > 0) {
+        resetSummary.textContent = done + " of " + total + " days checked off. Reset Week clears checkboxes and preserves your " + formatWeeks(state.streak) + " streak.";
+      } else {
+        resetSummary.textContent = "Start a fresh training week — Reset Week keeps your " + formatWeeks(state.streak) + " streak intact.";
+      }
+    }
+  }
+
+  // Initialize checkboxes from saved state
+  checkboxes.forEach(function (cb) {
+    var key = cb.getAttribute("data-day");
+    if (key && state.days[key]) {
+      cb.checked = true;
+    }
+    cb.addEventListener("change", function () {
+      if (key) {
+        state.days[key] = cb.checked;
+      }
+      var doneNow = checkboxes.filter(function (item) { return item.checked; }).length;
+      if (doneNow === total && total > 0 && !state.currentWeekCounted) {
+        state.streak += 1;
+        state.currentWeekCounted = true;
+      }
+      saveState(state);
+      renderUI();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      checkboxes.forEach(function (cb) {
+        cb.checked = false;
+      });
+      state.days = {};
+      state.currentWeekCounted = false;
+      // Preserve state.streak intact across weeks
+      saveState(state);
+      renderUI();
+    });
+  }
+
+  if (resetStreakBtn) {
+    resetStreakBtn.addEventListener("click", function () {
+      var ok = true;
+      try {
+        ok = window.confirm("Reset your ongoing week streak to 0?");
+      } catch (e) {
+        ok = true;
+      }
+      if (!ok) return;
+      state.streak = 0;
+      saveState(state);
+      renderUI();
+    });
+  }
+
+  // PWA / Chrome Install prompt handling
+  var installBtn = document.getElementById("install-app-btn");
+  var installTip = document.getElementById("install-tip");
+  var deferredPrompt = null;
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || Boolean(window.navigator.standalone);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (isStandalone() && installTip) {
+    installTip.hidden = true;
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+    if (installTip) installTip.hidden = true;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", function () {
+      if (!deferredPrompt) return;
+      installBtn.disabled = true;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        installBtn.disabled = false;
+      }).catch(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+        installBtn.disabled = false;
+      });
+    });
+  }
+
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+    if (installTip) installTip.hidden = true;
+  });
+
+  renderUI();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
