@@ -991,7 +991,7 @@ tr.total-row td { border-top: 1px solid var(--stroke); font-weight: 540; }
         if (card) card.classList.add("is-done");
         if (labelEl) labelEl.textContent = "Done";
       } else {
-        if (card) card.classList.remove("is-done");
+        if (card) { card.classList.remove("is-done"); card.classList.remove("peek"); }
         if (labelEl) labelEl.textContent = "Mark done";
       }
     });
@@ -1191,6 +1191,15 @@ if ('serviceWorker' in navigator) {
   .day-card.is-done .ex-next { background: transparent; box-shadow: none; }
   .day-card.is-done .ex-next-pill { display: none; }
 
+  /* Completed day collapses to its header until Reset Week.
+     Tapping the header peeks at the exercises without un-completing. */
+  .day-card.is-done:not(.peek) h3,
+  .day-card.is-done:not(.peek) .item-value,
+  .day-card.is-done:not(.peek) .ex-list { display: none; }
+  .day-card.is-done .day-head { cursor: pointer; }
+  .day-card.is-done .tag::after { content: " \2713 \00B7 tap to view"; opacity: 0.75; font-weight: 600; }
+  .day-card.is-done.peek .tag::after { content: " \2713 \00B7 tap to collapse"; }
+
   /* Mobile layout */
   @media (max-width: 640px) {
     .dense-row { flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; }
@@ -1381,6 +1390,17 @@ if ('serviceWorker' in navigator) {
       saveEx();
       renderCard();
     }
+  });
+
+  // Completed days stay collapsed; tap the header to peek / re-collapse
+  cards.forEach(function (card) {
+    var head = card.querySelector(".day-head");
+    if (!head) return;
+    head.addEventListener("click", function (e) {
+      if (!card.classList.contains("is-done")) return;
+      if (e.target.closest(".day-toggle")) return;
+      card.classList.toggle("peek");
+    });
   });
 
   // Reset Week also clears per-exercise progress
