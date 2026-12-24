@@ -915,6 +915,18 @@ tr.total-row td { border-top: 1px solid var(--stroke); font-weight: 540; }
     </div>
   </section>
 
+  <section aria-label="Watch sync">
+    <h2>Watch sync</h2>
+    <p class="meta" id="watch-sync-status">Watch sync is off.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+      <input id="watch-sync-code" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+             placeholder="Sync code (e.g. ab12-cd34-ef56-7890-ab12)"
+             style="flex:1 1 240px; min-height:48px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--outline, #888); background:transparent; color:inherit; font:inherit;">
+      <button type="button" class="reset-btn" id="watch-sync-save" style="min-height:48px;">Connect watch</button>
+    </div>
+    <p class="meta" style="margin-top:8px;">Enter the same code once here and your Galaxy Watch app stays in sync with this phone app — tap Done on either one.</p>
+  </section>
+
   <section>
     <h2>Sources</h2>
     <ol class="sources">
@@ -1111,6 +1123,19 @@ tr.total-row td { border-top: 1px solid var(--stroke); font-weight: 540; }
     if (installBtn) installBtn.hidden = true;
     if (installTip) installTip.hidden = true;
   });
+
+  // Watch sync hook: apply days/streak received from the watch
+  window.__splitSetMeta = function (meta) {
+    state.days = meta.days || {};
+    state.streak = meta.streak || 0;
+    state.currentWeekCounted = Boolean(meta.currentWeekCounted);
+    checkboxes.forEach(function (cb) {
+      var key = cb.getAttribute("data-day");
+      cb.checked = Boolean(key && state.days[key]);
+    });
+    saveState(state);
+    renderUI();
+  };
 
   renderUI();
 })();
@@ -1383,6 +1408,7 @@ if ('serviceWorker' in navigator) {
     }
 
     card._renderExercises = renderCard;
+    card._syncDay = syncDayFromExercises;
     renderCard();
     // If the day was already marked done in a previous visit, reflect it per-exercise
     if (dayCheck && dayCheck.checked && doneCount() === 0) {
@@ -1391,6 +1417,16 @@ if ('serviceWorker' in navigator) {
       renderCard();
     }
   });
+
+  // Watch sync hook: apply exercise Done marks received from the watch
+  window.__splitSetExercises = function (map) {
+    exState = map || {};
+    saveEx();
+    cards.forEach(function (card) {
+      if (card._renderExercises) card._renderExercises();
+      if (card._syncDay) card._syncDay();
+    });
+  };
 
   // Completed days stay collapsed; tap the header to peek / re-collapse
   cards.forEach(function (card) {
@@ -1415,5 +1451,334 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+<!-- Watch sync (added 2026-12-24): MQTT retained-message sync with the Wear OS app -->
+<script>
+(function () {
+  "use strict";
+  var CODE_KEY = "herculou-5day-split-sync-code-v1";
+  var DOC_KEY = "herculou-5day-split-sync-doc-v1";
+  var EX_KEY = "herculou-5day-split-exercises-v1";
+  var META_KEY = "herculou-5day-split-completed-v1";
+  var BROKERS = [
+    "wss://broker.emqx.io:8084/mqtt",
+    "wss://broker.hivemq.com:8884/mqtt"
+  ];
+
+  // ---------- sync document ----------
+  // doc = { v:1, ex:{ "day1:Name":[done01, ts], ... },
+  //         days:{ map:{day1:true}, t:ts }, streak:{ n:0, cwc:false, t:ts } }
+  function emptyDoc() {
+    return { v: 1, ex: {}, days: { map: {}, t: 0 }, streak: { n: 0, cwc: false, t: 0 } };
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function canonical(doc) {
+    var ex = {};
+    Object.keys(doc.ex || {}).sort().forEach(function (k) { ex[k] = doc.ex[k]; });
+    var daysMap = {};
+    Object.keys((doc.days && doc.days.map) || {}).sort().forEach(function (k) {
+      if (doc.days.map[k]) daysMap[k] = true;
+    });
+    return JSON.stringify({
+      v: 1, ex: ex,
+      days: { map: daysMap, t: (doc.days && doc.days.t) || 0 },
+      streak: { n: (doc.streak && doc.streak.n) || 0, cwc: Boolean(doc.streak && doc.streak.cwc), t: (doc.streak && doc.streak.t) || 0 }
+    });
+  }
+  function mergeDocs(a, b) {
+    var out = clone(a);
+    Object.keys(b.ex || {}).forEach(function (k) {
+      var cur = out.ex[k], inc = b.ex[k];
+      if (!cur || inc[1] > cur[1] || (inc[1] === cur[1] && inc[0] > cur[0])) out.ex[k] = inc;
+    });
+    if (b.days && b.days.t > out.days.t) out.days = clone(b.days);
+    if (b.streak && b.streak.t > out.streak.t) out.streak = clone(b.streak);
+    return out;
+  }
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function writeJSON(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function localSnapshot() {
+    var ex = readJSON(EX_KEY, {}) || {};
+    var meta = readJSON(META_KEY, {}) || {};
+    var doneKeys = Object.keys(ex).filter(function (k) { return ex[k]; }).sort();
+    var days = {};
+    Object.keys(meta.days || {}).forEach(function (k) { if (meta.days[k]) days[k] = true; });
+    return {
+      ex: doneKeys,
+      days: days,
+      streak: parseInt(meta.streak, 10) || 0,
+      cwc: Boolean(meta.currentWeekCounted)
+    };
+  }
+
+  var stored = readJSON(DOC_KEY, null);
+  var doc, snap;
+  if (stored && stored.doc) {
+    doc = stored.doc; snap = stored.snap || localSnapshot();
+  } else {
+    // First sync setup: import current phone state with old timestamps so
+    // any marks already made on the watch win where they overlap.
+    snap = localSnapshot();
+    doc = emptyDoc();
+    snap.ex.forEach(function (k) { doc.ex[k] = [1, 1]; });
+    doc.days = { map: clone(snap.days), t: 1 };
+    doc.streak = { n: snap.streak, cwc: snap.cwc, t: 1 };
+  }
+  function saveDoc() { writeJSON(DOC_KEY, { doc: doc, snap: snap }); }
+  saveDoc();
+
+  var applyingRemoteUntil = 0;
+  function applyDocToLocal() {
+    applyingRemoteUntil = Date.now() + 2000;
+    var exMap = {};
+    Object.keys(doc.ex).forEach(function (k) { if (doc.ex[k][0]) exMap[k] = true; });
+    writeJSON(EX_KEY, exMap);
+    writeJSON(META_KEY, {
+      days: clone(doc.days.map),
+      streak: doc.streak.n,
+      currentWeekCounted: doc.streak.cwc
+    });
+    if (window.__splitSetExercises) window.__splitSetExercises(clone(exMap));
+    if (window.__splitSetMeta) {
+      window.__splitSetMeta({
+        days: clone(doc.days.map),
+        streak: doc.streak.n,
+        currentWeekCounted: doc.streak.cwc
+      });
+    }
+    snap = localSnapshot();
+    saveDoc();
+  }
+
+  // ---------- local change detection ----------
+  function checkLocalChanges() {
+    if (Date.now() < applyingRemoteUntil) return;
+    var cur = localSnapshot();
+    var now = Date.now();
+    var changed = false;
+    var prevSet = {}, curSet = {};
+    snap.ex.forEach(function (k) { prevSet[k] = true; });
+    cur.ex.forEach(function (k) { curSet[k] = true; });
+    Object.keys(curSet).forEach(function (k) {
+      if (!prevSet[k]) { doc.ex[k] = [1, now]; changed = true; }
+    });
+    Object.keys(prevSet).forEach(function (k) {
+      if (!curSet[k]) { doc.ex[k] = [0, now]; changed = true; }
+    });
+    if (JSON.stringify(cur.days) !== JSON.stringify(snap.days)) {
+      doc.days = { map: clone(cur.days), t: now }; changed = true;
+    }
+    if (cur.streak !== snap.streak || cur.cwc !== snap.cwc) {
+      doc.streak = { n: cur.streak, cwc: cur.cwc, t: now }; changed = true;
+    }
+    if (changed) {
+      snap = cur;
+      saveDoc();
+      publishAll();
+    }
+  }
+  // Reconcile anything changed since last session, then watch for changes.
+  checkLocalChanges();
+  setInterval(checkLocalChanges, 800);
+
+  // ---------- MQTT over WebSocket (minimal client) ----------
+  function encLen(n) {
+    var out = [];
+    do {
+      var b = n % 128; n = Math.floor(n / 128);
+      if (n > 0) b |= 0x80;
+      out.push(b);
+    } while (n > 0);
+    return out;
+  }
+  function utfBytes(s) {
+    var enc = new TextEncoder().encode(s);
+    var out = new Uint8Array(enc.length + 2);
+    out[0] = (enc.length >> 8) & 0xff; out[1] = enc.length & 0xff;
+    out.set(enc, 2);
+    return out;
+  }
+  function packet(type, payload) {
+    var head = [type].concat(encLen(payload.length));
+    var out = new Uint8Array(head.length + payload.length);
+    out.set(head, 0); out.set(payload, head.length);
+    return out;
+  }
+  function concatBytes(parts) {
+    var len = 0;
+    parts.forEach(function (p) { len += p.length; });
+    var out = new Uint8Array(len), off = 0;
+    parts.forEach(function (p) { out.set(p, off); off += p.length; });
+    return out;
+  }
+
+  var code = "";
+  try { code = window.localStorage.getItem(CODE_KEY) || ""; } catch (e) {}
+  var topic = null;
+  var clients = [];
+  var statusEl = document.getElementById("watch-sync-status");
+
+  function setStatus(text) { if (statusEl) statusEl.textContent = text; }
+  function refreshStatus() {
+    if (!code) { setStatus("Watch sync is off. Enter the sync code from the watch app setup to turn it on."); return; }
+    var connected = clients.filter(function (c) { return c.connected; }).length;
+    setStatus(connected > 0
+      ? "Watch sync: connected. Done marks sync between phone and watch."
+      : "Watch sync: connecting… (marks still save on this phone)");
+  }
+
+  function publishAll() {
+    if (!topic) return;
+    var payload = new TextEncoder().encode(canonical(doc));
+    var pkt = packet(0x31, concatBytes([utfBytes(topic), payload])); // PUBLISH QoS0 retained
+    clients.forEach(function (c) {
+      if (c.connected && c.ws && c.ws.readyState === 1) {
+        try { c.ws.send(pkt); } catch (e) {}
+      }
+    });
+  }
+
+  function onRemotePayload(text) {
+    var remote;
+    try { remote = JSON.parse(text); } catch (e) { return; }
+    if (!remote || remote.v !== 1 || !remote.ex) return;
+    var merged = mergeDocs(doc, remote);
+    if (canonical(merged) === canonical(doc)) return;
+    doc = merged;
+    saveDoc();
+    applyDocToLocal();
+    if (canonical(merged) !== canonical(remote)) publishAll();
+  }
+
+  function connectBroker(url) {
+    var client = { url: url, ws: null, connected: false, buffer: new Uint8Array(0), backoff: 2000, pingTimer: null };
+    clients.push(client);
+    function open() {
+      if (!topic) return;
+      var ws;
+      try { ws = new WebSocket(url, ["mqtt"]); } catch (e) { schedule(); return; }
+      client.ws = ws;
+      ws.binaryType = "arraybuffer";
+      ws.onopen = function () {
+        var varHead = concatBytes([utfBytes("MQTT"), new Uint8Array([4, 0x02, 0, 60])]);
+        var cid = "split-phone-" + Math.random().toString(36).slice(2, 10);
+        ws.send(packet(0x10, concatBytes([varHead, utfBytes(cid)])));
+      };
+      ws.onmessage = function (ev) {
+        var chunk = new Uint8Array(ev.data);
+        client.buffer = concatBytes([client.buffer, chunk]);
+        parseBuffer(client);
+      };
+      ws.onclose = function () {
+        client.connected = false;
+        if (client.pingTimer) clearInterval(client.pingTimer);
+        refreshStatus();
+        schedule();
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    }
+    function schedule() {
+      if (!topic) return;
+      setTimeout(open, client.backoff);
+      client.backoff = Math.min(client.backoff * 2, 30000);
+    }
+    client.open = open;
+    open();
+    return client;
+  }
+
+  function parseBuffer(client) {
+    for (;;) {
+      var buf = client.buffer;
+      if (buf.length < 2) return;
+      var mult = 1, len = 0, idx = 1, complete = false;
+      while (idx < buf.length && idx <= 4) {
+        var b = buf[idx++];
+        len += (b & 0x7f) * mult; mult *= 128;
+        if (!(b & 0x80)) { complete = true; break; }
+      }
+      if (!complete) return;
+      if (buf.length < idx + len) return;
+      var type = buf[0] >> 4;
+      var payload = buf.slice(idx, idx + len);
+      client.buffer = buf.slice(idx + len);
+      if (type === 2) { // CONNACK
+        client.connected = true;
+        client.backoff = 2000;
+        refreshStatus();
+        var sub = packet(0x82, concatBytes([new Uint8Array([0, 1]), utfBytes(topic), new Uint8Array([0])]));
+        try { client.ws.send(sub); } catch (e) {}
+        publishAll();
+        if (client.pingTimer) clearInterval(client.pingTimer);
+        client.pingTimer = setInterval(function () {
+          if (client.ws && client.ws.readyState === 1) {
+            try { client.ws.send(new Uint8Array([0xc0, 0x00])); } catch (e) {}
+          }
+        }, 25000);
+      } else if (type === 3) { // PUBLISH
+        if (payload.length < 2) continue;
+        var tlen = (payload[0] << 8) | payload[1];
+        var msg = new TextDecoder().decode(payload.slice(2 + tlen));
+        if (msg) onRemotePayload(msg);
+      }
+    }
+  }
+
+  function startSync() {
+    if (!code) { refreshStatus(); return; }
+    var normalized = code.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    var digestInput = new TextEncoder().encode("5daysplit:" + normalized);
+    crypto.subtle.digest("SHA-256", digestInput).then(function (hash) {
+      var hex = Array.prototype.map.call(new Uint8Array(hash), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+      topic = "5daysplit/v1/" + hex;
+      clients.forEach(function (c) { if (c.ws) { try { c.ws.close(); } catch (e) {} } });
+      clients = [];
+      BROKERS.forEach(connectBroker);
+      refreshStatus();
+    }).catch(function () { setStatus("Watch sync: could not start on this browser."); });
+  }
+
+  // ---------- sync code UI ----------
+  var input = document.getElementById("watch-sync-code");
+  var saveBtn = document.getElementById("watch-sync-save");
+  if (input && code) input.value = code;
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function () {
+      code = (input.value || "").trim();
+      try {
+        if (code) window.localStorage.setItem(CODE_KEY, code);
+        else window.localStorage.removeItem(CODE_KEY);
+      } catch (e) {}
+      if (!code) {
+        topic = null;
+        clients.forEach(function (c) { if (c.ws) { try { c.ws.close(); } catch (e) {} } });
+        clients = [];
+        refreshStatus();
+        return;
+      }
+      setStatus("Watch sync: connecting…");
+      startSync();
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && code) {
+      var anyOpen = clients.some(function (c) { return c.ws && c.ws.readyState <= 1; });
+      if (!anyOpen) startSync();
+      else publishAll();
+    }
+  });
+  startSync();
+  refreshStatus();
+})();
+</script>
 </body>
 </html>
