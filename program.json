@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "days": [
+  {
+   "id": "day1",
+   "label": "Day 1 · Push",
+   "title": "Chest, side delts & triceps",
+   "exercises": [
+    {
+     "name": "Incline Dumbbell / Machine Chest Press (30–45°)",
+     "muscle": "Upper chest (primary compound)",
+     "rx": "3 × 8–10",
+     "rest": "2–3 min rest"
+    },
+    {
+     "name": "1. Seated Plate-Loaded Chest Press Machine",
+     "muscle": "Mid chest (compound)",
+     "rx": "3 × 8–10",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "2. Seated Chest Fly / Pec Deck Machine",
+     "muscle": "Chest (stretched isolation)",
+     "rx": "3 × 10–15",
+     "rest": "90 sec rest"
+    },
+    {
+     "name": "3. Seated Dumbbell Lateral Raises",
+     "muscle": "Shoulders / side delts (isolation)",
+     "rx": "4 × 12–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "6. Cable Tricep Rope Pushdown",
+     "muscle": "Triceps lateral & medial heads (isolation)",
+     "rx": "2 × 10–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "Overhead Cable Tricep Extension",
+     "muscle": "Triceps long head (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "Elliptical (post-workout)",
+     "muscle": "Low-impact conditioning (after lifting)",
+     "rx": "20 min",
+     "rest": "steady pace"
+    },
+    {
+     "name": "StairMaster (post-workout)",
+     "muscle": "Lower-impact incline cardio (2×/wk on upper days)",
+     "rx": "10 min",
+     "rest": "moderate pace"
+    }
+   ]
+  },
+  {
+   "id": "day2",
+   "label": "Day 2 · Pull",
+   "title": "Lats, mid-back, rear delts, biceps & lower back",
+   "exercises": [
+    {
+     "name": "4. Wide-Grip Lat Pulldown",
+     "muscle": "Lats (vertical pull compound)",
+     "rx": "4 × 8–12",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "Chest-Supported Row / Seated Cable Row",
+     "muscle": "Mid-back, rhomboids & mid-traps (horizontal pull)",
+     "rx": "3 × 8–12",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "Reverse Pec Deck / Cable Face Pull",
+     "muscle": "Rear delts (isolation)",
+     "rx": "3 × 12–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "7. Cable Hammer Curl (rope attachment)",
+     "muscle": "Brachialis, forearms & biceps (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "Supinated Dumbbell / Cable Bicep Curl",
+     "muscle": "Biceps — regular palms-up curl (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "5. Weighted Back Extension / Hyperextension",
+     "muscle": "Lower back & posterior chain (plate held to chest, placed last)",
+     "rx": "3 × 10–12",
+     "rest": "90–120 sec rest"
+    },
+    {
+     "name": "Elliptical (post-workout)",
+     "muscle": "Low-impact conditioning (after lifting)",
+     "rx": "20 min",
+     "rest": "steady pace"
+    }
+   ]
+  },
+  {
+   "id": "day3",
+   "label": "Day 3 · Legs & Core",
+   "title": "Quads, hamstrings, calves & abs",
+   "exercises": [
+    {
+     "name": "Leg Press / Hack Squat (or Barbell Squat)",
+     "muscle": "Quads & glutes (primary compound)",
+     "rx": "4 × 8–12",
+     "rest": "2–3 min rest"
+    },
+    {
+     "name": "Seated / Lying Leg Curl",
+     "muscle": "Hamstrings (knee-flexion isolation)",
+     "rx": "3 × 10–14",
+     "rest": "90–120 sec rest"
+    },
+    {
+     "name": "8. Seated Leg Extension Machine",
+     "muscle": "Quads (isolation)",
+     "rx": "3 × 12–15",
+     "rest": "90 sec rest"
+    },
+    {
+     "name": "9. Standing Calf Raise Machine",
+     "muscle": "Calves (isolation)",
+     "rx": "4 × 10–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "10. Seated Ab Crunch Machine",
+     "muscle": "Abs (isolation)",
+     "rx": "3 × 12–15",
+     "rest": "60 sec rest"
+    },
+    {
+     "name": "Elliptical (post-workout)",
+     "muscle": "Low-impact conditioning (after lifting)",
+     "rx": "20 min",
+     "rest": "steady pace"
+    }
+   ]
+  },
+  {
+   "id": "day5",
+   "label": "Day 5 · Upper",
+   "title": "Upper/mid chest, back, delts & arms",
+   "exercises": [
+    {
+     "name": "Incline Dumbbell / Machine Chest Press (30–45°)",
+     "muscle": "Upper chest (compound)",
+     "rx": "3 × 6–10",
+     "rest": "2–3 min rest"
+    },
+    {
+     "name": "Chest-Supported Row / Seated Cable Row",
+     "muscle": "Mid-back, rhomboids & mid-traps (horizontal pull)",
+     "rx": "3 × 8–12",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "1. Seated Plate-Loaded Chest Press Machine",
+     "muscle": "Mid chest (compound)",
+     "rx": "2 × 8–10",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "4. Wide-Grip Lat Pulldown",
+     "muscle": "Lats (vertical pull compound)",
+     "rx": "2 × 8–12",
+     "rest": "2 min rest"
+    },
+    {
+     "name": "2. Seated Chest Fly / Pec Deck Machine",
+     "muscle": "Chest (isolation)",
+     "rx": "2 × 12–15",
+     "rest": "90 sec rest"
+    },
+    {
+     "name": "3. Seated Dumbbell Lateral Raises",
+     "muscle": "Shoulders / side delts (isolation)",
+     "rx": "2 × 15–20",
+     "rest": "60 sec rest"
+    },
+    {
+     "name": "Reverse Pec Deck / Cable Face Pull",
+     "muscle": "Rear delts (isolation)",
+     "rx": "2 × 15–20",
+     "rest": "60 sec rest"
+    },
+    {
+     "name": "Overhead Cable Tricep Extension",
+     "muscle": "Triceps long head (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "6. Cable Tricep Rope Pushdown",
+     "muscle": "Triceps lateral & medial heads (isolation)",
+     "rx": "2 × 10–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "Supinated Dumbbell / Cable Bicep Curl",
+     "muscle": "Biceps — regular palms-up curl (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "7. Cable Hammer Curl (rope attachment)",
+     "muscle": "Brachialis, forearms & biceps (isolation)",
+     "rx": "2 × 10–14",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "Elliptical (post-workout)",
+     "muscle": "Low-impact conditioning (after lifting)",
+     "rx": "20 min",
+     "rest": "steady pace"
+    },
+    {
+     "name": "StairMaster (post-workout)",
+     "muscle": "Lower-impact incline cardio (2×/wk on upper days)",
+     "rx": "10 min",
+     "rest": "moderate pace"
+    }
+   ]
+  },
+  {
+   "id": "day6",
+   "label": "Day 6 · Lower & Posterior",
+   "title": "Quads, hamstrings, calves, abs & lower back",
+   "exercises": [
+    {
+     "name": "Leg Press / Hack Squat (or Barbell Squat)",
+     "muscle": "Quads & glutes (primary compound)",
+     "rx": "4 × 8–12",
+     "rest": "2–3 min rest"
+    },
+    {
+     "name": "Seated / Lying Leg Curl",
+     "muscle": "Hamstrings (knee-flexion isolation)",
+     "rx": "3 × 10–14",
+     "rest": "90–120 sec rest"
+    },
+    {
+     "name": "8. Seated Leg Extension Machine",
+     "muscle": "Quads (isolation)",
+     "rx": "3 × 12–15",
+     "rest": "90 sec rest"
+    },
+    {
+     "name": "9. Standing Calf Raise Machine",
+     "muscle": "Calves (isolation)",
+     "rx": "4 × 10–15",
+     "rest": "60–90 sec rest"
+    },
+    {
+     "name": "10. Seated Ab Crunch Machine",
+     "muscle": "Abs (isolation)",
+     "rx": "3 × 12–15",
+     "rest": "60 sec rest"
+    },
+    {
+     "name": "5. Weighted Back Extension / Hyperextension",
+     "muscle": "Lower back & posterior chain (plate held to chest, placed last)",
+     "rx": "2 × 12–15",
+     "rest": "90 sec rest"
+    },
+    {
+     "name": "Elliptical (post-workout)",
+     "muscle": "Low-impact conditioning (after lifting)",
+     "rx": "20 min",
+     "rest": "steady pace"
+    }
+   ]
+  }
+ ]
+}
