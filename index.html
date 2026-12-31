@@ -1306,6 +1306,20 @@ if ('serviceWorker' in navigator) {
   .dense-row .ex-move button { width: 48px; height: 46px; }
   .dense-row .ex-done-btn { min-width: 136px; }
   .dense-row.ex-next { padding-left: 10px; padding-right: 4px; }
+
+  /* Right rail (2026-12-31): arrows pinned to the top-right corner,
+     Done directly underneath, both the same width, uniform spacing. */
+  .dense-row {
+    grid-template-columns: minmax(0, 1fr) 148px;
+    row-gap: 8px;
+    align-items: start;
+  }
+  .dense-row .ex-move { width: 148px; justify-self: end; }
+  .dense-row .ex-move button { flex: 1 1 0; width: auto; height: 46px; }
+  .dense-row .ex-done-btn {
+    width: 148px; min-width: 148px; justify-self: end; align-self: start;
+  }
+  .dense-row .ex-rx { align-self: start; padding-top: 6px; }
 </style>
 <script>
 (function () {
