@@ -1256,6 +1256,38 @@ if ('serviceWorker' in navigator) {
     .sticky-bar { padding: 10px 14px; }
     main.lumi-root { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   }
+
+  /* Exercise row layout (2026-12-31): clear zones, nothing overlaps.
+     Name top-left, arrows top-right, sets/reps bottom-left, big Done bottom-right. */
+  .dense-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "main move" "rx done";
+    column-gap: 16px; row-gap: 12px;
+    align-items: start;
+    padding: 16px 4px;
+  }
+  .dense-row .ex-main { grid-area: main; min-width: 0; }
+  .dense-row .ex-rx {
+    grid-area: rx; align-self: center;
+    text-align: left; font-size: 16px; line-height: 1.4;
+  }
+  .dense-row .ex-rx span { display: inline; margin-left: 10px; font-size: 14px; }
+  .dense-row .ex-move {
+    grid-area: move; position: static;
+    flex-direction: row; gap: 8px;
+  }
+  .dense-row .ex-move button {
+    width: 54px; height: 48px;
+    border-radius: 12px; font-size: 17px;
+  }
+  .dense-row .ex-done-btn {
+    grid-area: done; align-self: center;
+    min-width: 140px; min-height: 58px;
+    padding: 12px 22px; font-size: 16.5px;
+  }
+  .dense-row.ex-next { padding-left: 12px; padding-right: 8px; }
+  .ex-name { overflow-wrap: break-word; }
 </style>
 <script>
 (function () {
