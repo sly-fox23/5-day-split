@@ -1288,6 +1288,24 @@ if ('serviceWorker' in navigator) {
   }
   .dense-row.ex-next { padding-left: 12px; padding-right: 8px; }
   .ex-name { overflow-wrap: break-word; }
+
+  /* Width pass (2026-12-31): use the full screen, rest text never slides
+     under the Done button. */
+  @media (max-width: 640px) {
+    main.lumi-root { --page-px: 10px; }
+    .item { padding: 16px 14px; }
+    .lumi-card { padding: 18px 12px; }
+  }
+  .dense-row { column-gap: 12px; padding: 14px 2px; }
+  .dense-row .ex-rx {
+    min-width: 0; white-space: normal; overflow-wrap: break-word;
+    font-size: 16.5px; font-weight: 600;
+  }
+  .dense-row .ex-rx span { display: block; margin-left: 0; margin-top: 2px; font-weight: 400; }
+  .dense-row .ex-move { gap: 6px; }
+  .dense-row .ex-move button { width: 48px; height: 46px; }
+  .dense-row .ex-done-btn { min-width: 136px; }
+  .dense-row.ex-next { padding-left: 10px; padding-right: 4px; }
 </style>
 <script>
 (function () {
