@@ -1168,6 +1168,22 @@ if ('serviceWorker' in navigator) {
   button, label, input { touch-action: manipulation; }
   img { max-width: 100%; height: auto; }
 
+  /* Reorder arrows, top right of each exercise */
+  .dense-row { position: relative; padding-right: 46px; }
+  .ex-move {
+    position: absolute; top: 6px; right: 0;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .ex-move button {
+    width: 40px; height: 30px; padding: 0;
+    border-radius: 9px; border: 1px solid var(--on-surface-low, #444);
+    background: transparent; color: var(--on-surface-variant, #888);
+    font: inherit; font-size: 14px; line-height: 1; cursor: pointer;
+    user-select: none; -webkit-user-select: none;
+  }
+  .ex-move button:active { transform: scale(0.95); }
+  .ex-move button:disabled { opacity: 0.25; }
+
   /* Per-exercise Done button */
   .ex-done-btn {
     flex-shrink: 0; align-self: center;
@@ -1244,6 +1260,12 @@ if ('serviceWorker' in navigator) {
 <script>
 (function () {
   var EX_KEY = "herculou-5day-split-exercises-v1";
+  var ORDER_KEY = "herculou-5day-split-order-v1";
+  var orderState = {};
+  try { orderState = JSON.parse(window.localStorage.getItem(ORDER_KEY) || "{}") || {}; } catch (e) { orderState = {}; }
+  function saveOrder() {
+    try { window.localStorage.setItem(ORDER_KEY, JSON.stringify(orderState)); } catch (e) {}
+  }
   var exState = {};
   try { exState = JSON.parse(window.localStorage.getItem(EX_KEY) || "{}") || {}; } catch (e) { exState = {}; }
   function saveEx() {
@@ -1314,10 +1336,31 @@ if ('serviceWorker' in navigator) {
     });
     if (changed) saveEx();
   })();
-  function exerciseKey(dayKey, row) {
+  function exerciseName(row) {
     var nameEl = row.querySelector(".ex-name");
-    var name = nameEl && nameEl.childNodes[0] ? nameEl.childNodes[0].textContent.trim() : "";
-    return dayKey + ":" + name;
+    return nameEl && nameEl.childNodes[0] ? nameEl.childNodes[0].textContent.trim() : "";
+  }
+  function exerciseKey(dayKey, row) {
+    return dayKey + ":" + exerciseName(row);
+  }
+  // Apply the saved custom order for a day to its rows in the DOM.
+  // Exercises not in the saved list keep their relative order at the end.
+  function applyOrder(card, dayKey) {
+    var list = orderState[dayKey];
+    if (!list || !list.length) return;
+    var container = card.querySelector(".ex-list");
+    if (!container) return;
+    var rows = Array.prototype.slice.call(card.querySelectorAll(".dense-row"));
+    var rank = {};
+    list.forEach(function (name, i) { rank[name] = i; });
+    rows.sort(function (a, b) {
+      var ra = rank[exerciseName(a)], rb = rank[exerciseName(b)];
+      if (ra === undefined && rb === undefined) return 0;
+      if (ra === undefined) return 1;
+      if (rb === undefined) return -1;
+      return ra - rb;
+    });
+    rows.forEach(function (row) { container.appendChild(row); });
   }
 
   var syncing = false;
@@ -1325,9 +1368,19 @@ if ('serviceWorker' in navigator) {
 
   cards.forEach(function (card) {
     var dayKey = card.getAttribute("data-day") || "";
-    var rows = Array.prototype.slice.call(card.querySelectorAll(".dense-row"));
+    applyOrder(card, dayKey);
     var dayCheck = card.querySelector(".day-check");
-    var keys = rows.map(function (row) { return exerciseKey(dayKey, row); });
+    function rowsNow() {
+      return Array.prototype.slice.call(card.querySelectorAll(".dense-row"));
+    }
+    function keysNow() {
+      return rowsNow().map(function (row) { return exerciseKey(dayKey, row); });
+    }
+    function saveCurrentOrder() {
+      orderState[dayKey] = rowsNow().map(exerciseName);
+      saveOrder();
+    }
+    card._applyOrder = function () { applyOrder(card, dayKey); };
 
     // Day progress count next to the toggle
     var countEl = document.createElement("span");
@@ -1335,8 +1388,30 @@ if ('serviceWorker' in navigator) {
     var head = card.querySelector(".day-head");
     if (head) head.appendChild(countEl);
 
-    rows.forEach(function (row, i) {
-      var key = keys[i];
+    rowsNow().forEach(function (row) {
+      var key = exerciseKey(dayKey, row);
+      // Up/down reorder arrows, top right
+      var move = document.createElement("div");
+      move.className = "ex-move";
+      [["▲", -1, "Move up"], ["▼", 1, "Move down"]].forEach(function (spec) {
+        var arrow = document.createElement("button");
+        arrow.type = "button";
+        arrow.textContent = spec[0];
+        arrow.setAttribute("aria-label", spec[2] + ": " + exerciseName(row));
+        arrow.addEventListener("click", function () {
+          var rows = rowsNow();
+          var idx = rows.indexOf(row);
+          var target = idx + spec[1];
+          if (target < 0 || target >= rows.length) return;
+          var container = row.parentElement;
+          if (spec[1] < 0) container.insertBefore(row, rows[target]);
+          else container.insertBefore(rows[target], row);
+          saveCurrentOrder();
+          renderCard();
+        });
+        move.appendChild(arrow);
+      });
+      row.appendChild(move);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ex-done-btn";
@@ -1353,13 +1428,20 @@ if ('serviceWorker' in navigator) {
     });
 
     function doneCount() {
-      return rows.filter(function (_, i) { return exState[keys[i]]; }).length;
+      return keysNow().filter(function (k) { return exState[k]; }).length;
     }
 
     function renderCard() {
+      var rows = rowsNow();
+      var keys = keysNow();
       var nextMarked = false;
       rows.forEach(function (row, i) {
         var done = Boolean(exState[keys[i]]);
+        var arrows = row.querySelectorAll(".ex-move button");
+        if (arrows.length === 2) {
+          arrows[0].disabled = i === 0;
+          arrows[1].disabled = i === rows.length - 1;
+        }
         row.classList.toggle("ex-done", done);
         var btn = row.querySelector(".ex-done-btn");
         if (btn) {
@@ -1385,7 +1467,8 @@ if ('serviceWorker' in navigator) {
 
     function syncDayFromExercises() {
       if (!dayCheck || syncing) return;
-      var allDone = rows.length > 0 && doneCount() === rows.length;
+      var total = rowsNow().length;
+      var allDone = total > 0 && doneCount() === total;
       if (allDone !== dayCheck.checked) {
         syncing = true;
         dayCheck.checked = allDone;
@@ -1398,8 +1481,7 @@ if ('serviceWorker' in navigator) {
     if (dayCheck) {
       dayCheck.addEventListener("change", function () {
         if (syncing) return;
-        rows.forEach(function (_, i) {
-          var key = keys[i];
+        keysNow().forEach(function (key) {
           if (dayCheck.checked) exState[key] = true; else delete exState[key];
         });
         saveEx();
@@ -1412,7 +1494,7 @@ if ('serviceWorker' in navigator) {
     renderCard();
     // If the day was already marked done in a previous visit, reflect it per-exercise
     if (dayCheck && dayCheck.checked && doneCount() === 0) {
-      rows.forEach(function (_, i) { exState[keys[i]] = true; });
+      keysNow().forEach(function (key) { exState[key] = true; });
       saveEx();
       renderCard();
     }
@@ -1425,6 +1507,16 @@ if ('serviceWorker' in navigator) {
     cards.forEach(function (card) {
       if (card._renderExercises) card._renderExercises();
       if (card._syncDay) card._syncDay();
+    });
+  };
+
+  // Watch sync hook: apply exercise order received from the watch
+  window.__splitSetOrder = function (map) {
+    orderState = map || {};
+    saveOrder();
+    cards.forEach(function (card) {
+      if (card._applyOrder) card._applyOrder();
+      if (card._renderExercises) card._renderExercises();
     });
   };
 
@@ -1459,6 +1551,7 @@ if ('serviceWorker' in navigator) {
   var DOC_KEY = "herculou-5day-split-sync-doc-v1";
   var EX_KEY = "herculou-5day-split-exercises-v1";
   var META_KEY = "herculou-5day-split-completed-v1";
+  var ORDER_KEY = "herculou-5day-split-order-v1";
   var BROKERS = [
     "wss://broker.emqx.io:8084/mqtt",
     "wss://broker.hivemq.com:8884/mqtt"
@@ -1468,7 +1561,7 @@ if ('serviceWorker' in navigator) {
   // doc = { v:1, ex:{ "day1:Name":[done01, ts], ... },
   //         days:{ map:{day1:true}, t:ts }, streak:{ n:0, cwc:false, t:ts } }
   function emptyDoc() {
-    return { v: 1, ex: {}, days: { map: {}, t: 0 }, streak: { n: 0, cwc: false, t: 0 } };
+    return { v: 1, ex: {}, days: { map: {}, t: 0 }, streak: { n: 0, cwc: false, t: 0 }, order: {} };
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function canonical(doc) {
@@ -1478,8 +1571,10 @@ if ('serviceWorker' in navigator) {
     Object.keys((doc.days && doc.days.map) || {}).sort().forEach(function (k) {
       if (doc.days.map[k]) daysMap[k] = true;
     });
+    var order = {};
+    Object.keys(doc.order || {}).sort().forEach(function (k) { order[k] = doc.order[k]; });
     return JSON.stringify({
-      v: 1, ex: ex,
+      v: 1, ex: ex, order: order,
       days: { map: daysMap, t: (doc.days && doc.days.t) || 0 },
       streak: { n: (doc.streak && doc.streak.n) || 0, cwc: Boolean(doc.streak && doc.streak.cwc), t: (doc.streak && doc.streak.t) || 0 }
     });
@@ -1492,6 +1587,11 @@ if ('serviceWorker' in navigator) {
     });
     if (b.days && b.days.t > out.days.t) out.days = clone(b.days);
     if (b.streak && b.streak.t > out.streak.t) out.streak = clone(b.streak);
+    if (!out.order) out.order = {};
+    Object.keys(b.order || {}).forEach(function (day) {
+      var cur = out.order[day], inc = b.order[day];
+      if (!cur || inc.t > cur.t) out.order[day] = clone(inc);
+    });
     return out;
   }
 
@@ -1514,7 +1614,8 @@ if ('serviceWorker' in navigator) {
       ex: doneKeys,
       days: days,
       streak: parseInt(meta.streak, 10) || 0,
-      cwc: Boolean(meta.currentWeekCounted)
+      cwc: Boolean(meta.currentWeekCounted),
+      order: readJSON(ORDER_KEY, {}) || {}
     };
   }
 
@@ -1530,7 +1631,13 @@ if ('serviceWorker' in navigator) {
     snap.ex.forEach(function (k) { doc.ex[k] = [1, 1]; });
     doc.days = { map: clone(snap.days), t: 1 };
     doc.streak = { n: snap.streak, cwc: snap.cwc, t: 1 };
+    doc.order = {};
+    Object.keys(snap.order || {}).forEach(function (day) {
+      doc.order[day] = { list: clone(snap.order[day]), t: 1 };
+    });
   }
+  if (!doc.order) doc.order = {};
+  if (!snap.order) snap.order = {};
   function saveDoc() { writeJSON(DOC_KEY, { doc: doc, snap: snap }); }
   saveDoc();
 
@@ -1546,6 +1653,10 @@ if ('serviceWorker' in navigator) {
       currentWeekCounted: doc.streak.cwc
     });
     if (window.__splitSetExercises) window.__splitSetExercises(clone(exMap));
+    var orderMap = {};
+    Object.keys(doc.order || {}).forEach(function (day) { orderMap[day] = clone(doc.order[day].list); });
+    writeJSON(ORDER_KEY, orderMap);
+    if (window.__splitSetOrder) window.__splitSetOrder(clone(orderMap));
     if (window.__splitSetMeta) {
       window.__splitSetMeta({
         days: clone(doc.days.map),
@@ -1578,6 +1689,12 @@ if ('serviceWorker' in navigator) {
     if (cur.streak !== snap.streak || cur.cwc !== snap.cwc) {
       doc.streak = { n: cur.streak, cwc: cur.cwc, t: now }; changed = true;
     }
+    Object.keys(cur.order || {}).forEach(function (day) {
+      if (JSON.stringify(cur.order[day]) !== JSON.stringify((snap.order || {})[day])) {
+        if (!doc.order) doc.order = {};
+        doc.order[day] = { list: clone(cur.order[day]), t: now }; changed = true;
+      }
+    });
     if (changed) {
       snap = cur;
       saveDoc();
